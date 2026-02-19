@@ -1,3 +1,5 @@
+import styles from "./Keyboard.module.css";
+
 const KEYS = [
   "a",
   "b",
@@ -32,12 +34,20 @@ const Keyboard = () => {
     <div
       style={{
         display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(75px, 1fr)",
+        gridTemplateColumns: "repeat(auto-fit, minmax(75px, 1fr))",
         gap: ".5rem"
       }}
     >
+      {/*Map tar KEY arrayn med bokstäver, 
+      går igenom varje element och skapar knapp för varje index(bokstav), 
+      varje knapp får unik key, 
+      visar bokstaven på knappen */}
       {KEYS.map((key) => {
-        return <button key={key}>{key}</button>;
+        return (
+          <button className={`${styles.btn}`} key={key}>
+            {key}
+          </button>
+        );
       })}
     </div>
   );

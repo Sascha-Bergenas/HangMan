@@ -1,18 +1,22 @@
 import { useState } from "react";
-import "./App.css";
 import words from "./wordList.json";
 import HangmanDrawing from "./HangmanDrawing";
 import HangmanWord from "./HangmanWord";
 import Keyboard from "./Keyboard";
 
 function App() {
-  const [wordsToGuess, setWordsToGet] = useState(() => {
+  const [wordToGuess, setWordToGet] = useState(() => {
     return words[Math.floor(Math.random() * words.length)];
   });
   // Lagrar gissade bokstäver i en tom array
-  const [guesseLetters, setGuesseLetters] = useState<string[]>([]);
+  const [guessedLetters, setGuessedLetters] = useState<string[]>([]);
 
-  console.log(wordsToGuess);
+  // alla letters vi gissat, filtrera dem, med letters som inte finns i word
+  const inCorrectLetters = guessedLetters.filter(
+    (letter) => !wordToGuess.includes(letter)
+  );
+
+  console.log(wordToGuess);
   return (
     <div
       style={{
@@ -32,9 +36,14 @@ function App() {
       >
         Lose Win
       </div>
-      <HangmanDrawing />
-      <HangmanWord />
-      <Keyboard />
+      {/*HangManDrawing komponent med numberOfGuesses prop, 
+      length kontrollerar hur många element som finns i arrayn inCorrectLetters, 
+      inCorrectLetters = antal felgissningar */}
+      <HangmanDrawing numberOfGuesses={inCorrectLetters.length} />
+      <HangmanWord guessedLetters={guessedLetters} wordToGuess={wordToGuess} />
+      <div style={{ alignSelf: "stretch" }}>
+        <Keyboard />
+      </div>
     </div>
   );
 }

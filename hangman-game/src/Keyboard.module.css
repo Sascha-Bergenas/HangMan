@@ -1,0 +1,26 @@
+.btn {
+  width: 100%;
+  background: gray;
+  border: 3px solid black;
+  text-transform: uppercase;
+  aspect-ratio: 1 / 1;
+  font-size: 2.5rem;
+  padding: 0.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: black;
+}
+
+.btn.active {
+  background-color: lavender;
+  color: white;
+}
+
+.btn.inactive {
+  opacity: 0.3;
+}
+
+.btn:hover:not(:disabled),
+.btn:focus:not(:disabled) {
+  background-color: lavender;
+}

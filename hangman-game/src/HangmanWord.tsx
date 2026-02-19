@@ -1,8 +1,12 @@
-const HangmanWord = () => {
-  const word = "test";
-  // kontrollerar om bokstaven finns med i arrayn med bokstäver
-  const guessedLetters = ["e"];
+//TypeScript-typ för props
+type HangedManWordProps = {
+  // guessedLetters måste vara en array som bara innehåller string
+  guessedLetters: string[];
+  // Måste vara en string
+  wordToGuess: string;
+};
 
+const HangmanWord = ({ guessedLetters, wordToGuess }: HangedManWordProps) => {
   return (
     <div
       style={{
@@ -17,7 +21,7 @@ const HangmanWord = () => {
       {/*split("") delar upp word bokstav för bokstav (letter),
        map går igenom varje letter en och en,. 
        index blir varje bokstavs unika position */}
-      {word.split("").map((letter, index) => (
+      {wordToGuess.split("").map((letter, index) => (
         <span style={{ borderBottom: ".1em solid black" }} key={index}>
           {/*För varje bokstav skapas en span för underlinen för en av bokstäverna man gissar,
           och inuti den span finns en till span som inehåller själva bokstaven(letter). */}
